@@ -1,0 +1,127 @@
+---
+title: "Test 1"
+author: "Abdelrahman Heshmat -- 667983555"
+date: "2025-09-10"
+output: html_document
+---
+
+## Question 1 
+
+```{r}
+webperfo <- data.frame(
+  engagement = airquality$Temp,
+  performance = airquality$Ozone,
+  server_load = airquality$Wind
+)  
+```
+
+### Question 1 A
+
+
+```{r}
+  head(webperfo)
+```
+
+I see three columns of data and their names are engagement, performance, and server_load. It's useful to see the first few rows, because it helps us understand the idea about the data and not waste time trying to find it with a large quantity.  
+
+### Question 1 B
+
+
+```{r}
+  summary(webperfo)
+```
+performance has a missing value. It tells me that the range of the engagement is the lowest range of the three variables. 
+
+### Question 1 C
+
+```{r}
+  nrow( webperfo )
+```
+To see his current progress and find a way to improve it.
+
+### Question 1 D
+
+```{r}
+  max( webperfo$engagement )
+```
+The max is greater than the median by 18 values
+
+### Question 1 E
+
+```{r}
+  max(webperfo$performance, na.rm = TRUE)
+# Total number of NA (missing values)
+sum(is.na(webperfo$performance))
+```
+
+Because the engagement variable didn't have any missing values 
+
+
+
+
+
+## Question 2 A
+
+```{r}
+plot (x = webperfo$engagement, y = webperfo$performance) 
+  
+```
+
+No I can't see a general pattern between engagement and performance. This plot is difficult to understand, because the data is random and all over the place.
+
+### Question 2 B 
+
+```{r}
+plot(x = webperfo$engagement, y = webperfo$performance,
+     main = "User Engagement vs Website Performance",
+     xlab = "Daily User Engagement Score", 
+     ylab = "Website Performance Score") 
+  
+```
+
+They help the audience understand the data better.
+
+### Question 2 C
+
+```{r}
+plot(x = webperfo$engagement, y = webperfo$performance,
+     main = "User Engagement vs Website Performance",
+     xlab = "Daily User Engagement Score", 
+     ylab = "Website Performance Score",
+     pch = 16, col = "blue") 
+
+  
+```
+
+There is still no pattern. The only change is that the data points are blue instead of white.
+
+### Question 2 D
+
+```{r}
+plot(x = webperfo$engagement, y = webperfo$performance,
+     main = "User Engagement vs Website Performance",
+     xlab = "Daily User Engagement Score", 
+     ylab = "Website Performance Score",
+     pch = 16, col = "blue")
+
+
+    abline(lm(performance ~ engagement, data = webperfo), 
+       col = "red", lwd = 2)
+
+
+  
+```
+
+It tells me the ratio of the engagement score to the ratio of the performance score. It is going up as engagement increases. 
+
+### Question 3 A
+```{r}
+
+cor(webperfo$engagement, webperfo$performance, use = "complete.obs")
+```
+
+The correlation coefficient is 0.7. It is a moderate relationship
+
+### Question 3 B
+
+When engagement increases the website performance also increases. It is the duty of an e-business manager to guarantee that the operational infrastructure of the company can expand to accommodate the heightened demand without failing. And establish precise objectives, grasping the audience, evaluate the performance with resources such as Google Analytics apply technical adjustments, and continuous user feedback.
