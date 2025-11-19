@@ -8,7 +8,6 @@ title: "Welcome to My Portfolio"
 I'm Abdelrahman Heshmat, and this is my portfolio. Here you'll find 
 projects showcasing my skills in:
 
-- Data cleaning and transformation
 - Statistical analysis
 - Data visualization with ggplot2
 - Professional reporting with R Markdown
@@ -31,5 +30,6 @@ Use the menu above to:
 ---
 
 *This portfolio was built using R Markdown and is hosted on GitHub Pages.*
+
 
 
