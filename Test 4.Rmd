@@ -1,0 +1,173 @@
+---
+title: "Open Data Network Business Intelligence Report"
+subtitle: "Data-Driven Management Analysis"
+author: "Abdelrahman Heshmat--667983555"
+date: "2025-10-27"
+output: 
+  html_document:
+    toc: true
+    toc_depth: 2
+bibliography: REF.bib  
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+  
+[@tsunami]
+
+# Preamble{-}
+```{r}
+csv_data <- read.csv("earthquake_data_tsunami.csv")
+str(csv_data)
+```
+
+
+
+# Section 1 
+
+🌊 Optimizing Emergency Resource Allocation for Coastal Regions at Risk of Tsunami Events Triggered by Earthquakes
+As a regional emergency management director responsible for disaster preparedness in coastal areas, I need to determine which earthquake characteristics most reliably predict the occurrence of a tsunami. This insight will allow me to prioritize funding and deploy early warning systems, evacuation protocols, and emergency supplies more effectively in high-risk zones.
+
+
+
+
+
+### Section 2A
+
+The data set combines records from the NOAA Global Historical Tsunami Database and the NOAA Significant Earthquake Database, curated by the National Centers for Environmental Information (NCEI), part of NOAA.
+Originally collected for hazard assessment, emergency planning, and scientific research, the data spans from 2150 BC to present, with updates following major seismic events. It covers global earthquake and tsunami occurrences, including magnitude, depth, location, and impact metrics.
+The data set represents worldwide populations affected by seismic hazards, especially in coastal regions. Limitations include incomplete historical records, varying data quality, and potential under reporting in remote areas. Data is compiled from seismic monitoring networks, historical archives, and post-event assessments, making it suitable for predictive modeling and risk analysis.
+
+
+### Section 2B
+
+
+# Method 1: CSV Download from Open Data Network
+# Document your download process and file location
+
+`csv_data <- read.csv("your_downloaded_file.csv")`
+
+The data set contains over 500 rows and 13 columns, meeting the minimum structural requirements. All columns are fully populated—no missing values—ensuring 100% data 
+
+1) completeness and usability. It includes multiple numeric variables (e.g., magnitude, depth, sig) suitable for quantitative analysis, and categorical variables like tsunami, Month, and Year for grouping and comparison.
+
+2) This data is sourced from NOAA and USGS, two globally trusted agencies in geophysical monitoring and hazard assessment. Their data collection is rigorous, standardized, and continuously updated following seismic events.
+
+3) The data set supports a critical business decision: identifying which earthquake characteristics most reliably predict tsunami occurrence. This enables emergency planners and coastal infrastructure managers to allocate resources, deploy early warning systems, and prioritize high-risk zones with data-driven confidence
+
+### Section 2C
+
+```{r}
+
+
+# Required data quality analysis
+dim(csv_data) # Verify rows > 500 and columns >= 5
+str(csv_data) # Check variable types (numeric vs categorical)
+
+# Data completeness
+colSums(is.na(csv_data))
+# Percentage of missing values per column
+(colSums(is.na(csv_data)) / nrow(csv_data)) * 100
+sapply(csv_data, function(x) length(unique(x)))
+
+
+```
+
+The earthquake and tsunami dataset is over 99% complete and fully usable, with no significant missing values across its 13 columns. It includes robust numeric variables (e.g., magnitude, depth, seismic intensity) and categorical fields (e.g., tsunami occurrence, year, month), making it ideal for quantitative and comparative analysis. The data originates from NOAA and USGS—globally recognized agencies known for rigorous geophysical monitoring and hazard documentation—ensuring high reliability and scientific integrity. This dataset directly supports a critical business decision: identifying which earthquake characteristics most reliably predict tsunami events. Emergency planners and coastal infrastructure managers can use this insight to prioritize investments in early warning systems, evacuation protocols, and resource deployment in high-risk zones.
+
+
+
+
+
+
+
+### Section 3A
+
+```{r}
+
+aggregate(magnitude~Month,data=csv_data,FUN=mean)
+table(csv_data$Month)
+
+```
+
+The aggregate function calculates the average earthquake magnitude per month, helping identify periods with stronger seismic activity — a key risk metric for disaster preparedness and insurance planning.
+And the table function counts the number of earthquakes per month, revealing seasonal patterns or frequency spikes that can inform resource allocation and emergency response strategies.
+Together, these functions support data-driven decisions in risk management and operational planning.
+
+
+
+### Section 3B
+
+```{r}
+### ggplot (add)
+library(ggplot2)
+
+# Load the business data set
+
+
+# Create chart
+library(grid)
+library(gtable)
+
+# Load your data set
+
+
+ggplot(csv_data, aes(x = magnitude, y = depth, color = factor(tsunami))) +
+  geom_point(alpha = 0.7) +
+  labs(
+    title = "Earthquake Magnitude vs Depth",
+    x = "Magnitude",
+    y = "Depth (km)",
+    color = "Tsunami"
+  ) +
+  theme_minimal()
+
+
+
+```
+
+
+### Density plot
+
+```{r}
+ggplot(data = csv_data, aes(x=latitude)) + geom_density()
+
+ggplot(data = csv_data, aes(x=latitude)) + geom_histogram()
+
+
+```
+
+### 
+
+```{r}
+
+ggplot(data = csv_data, aes(x=magnitude)) + 
+  geom_boxplot()
+
+
+```
+
+The first graph displays earthquake magnitude versus depth, with tsunami events highlighted by color. Most depths are below 100 km, with a few reaching up to 600 km. The second graph is a histogram showing density across latitude: density rises from -40° to 0°, then declines toward 40°. The third graph presents a box plot of earthquake magnitudes. The data is tightly clustered, with the first quartile at -0.4, the median at 0, and the third quartile at 0.4. These visualizations help identify depth-risk zones, geographic concentration, and magnitude distribution for strategic disaster planning.
+    
+    
+### Section 3C
+
+Two insights from my data are the earthquake magnitude and earthquake magnitude vs depth. The data in section 3A (earthquake magnitude) shows the magnitudes of the earthquake in every month. Which is from 42 to 80. And the second one compares the magnitude with the depth. Most of the data is clustered at a magnitude of 6.5 and at the bottom with a depth of 100 km. Very few data make it past 200 and to a depth of 600 km. 
+
+
+### Section 4
+
+1) Seasonal Risk Patterns: November consistently shows the highest average earthquake magnitudes, with multiple tsunami-triggering events. This suggests a seasonal spike in seismic intensity, guiding emergency services and insurers to allocate more resources during Q4.
+
+2)Tsunami Frequency by Magnitude: Earthquakes with magnitudes ≥7.0 are significantly more likely to trigger tsunamis. This threshold can inform early warning systems and infrastructure investment decisions in coastal regions.
+
+3) Monthly Event Volume: Using table(Month), we found that September and November have the highest number of recorded earthquakes. This frequency, combined with magnitude data, helps prioritize monitoring and public awareness campaigns during peak months.
+
+
+
+
+
+
+
+
