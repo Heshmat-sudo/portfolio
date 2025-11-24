@@ -34,7 +34,7 @@ patterns
 - Data visualization
 - Executive reporting
 
-[View detailed analysis →](project2.html)
+[View detailed analysis →](Project2.html)
 
 ---
 
@@ -49,8 +49,9 @@ patterns
 - Professional visualization
 - Insight communication
 
-[View detailed analysis →](project3.html)
+[View detailed analysis →](Project3.html)
 
 ---
+
 
 [← Back to Home](index.html)
