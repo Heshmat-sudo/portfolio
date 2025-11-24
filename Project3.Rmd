@@ -1,0 +1,150 @@
+---
+title: "Business Data Analysis Report"
+subtitle: "CSV Import and Data Cleaning"
+author: "Abdelrahman Heshmat--667983555"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+
+## preamable {-}
+
+we start by loading the 'ggplot 2' library.
+
+# Load ggplot2
+```{r}
+library(ggplot2)
+
+# Load the business dataset
+data <- read.csv('business_performance.csv')
+
+```
+
+## Question 1 A
+
+```{r}
+str(data)
+summary(data)
+range(data$revenue)
+
+```
+
+The type of data in quarter and channel are variables. The range of revenue values is -151685
+
+
+
+### Question 1B
+
+```{r}
+
+revenue_bychannel <- aggregate( revenue ~ channel, 
+                               data = data,
+                               FUN = sum
+                               ) 
+
+knitr::kable( revenue_bychannel,
+             format.args = list(big.mark = ","))
+
+
+
+
+```
+
+The online channel generates the most revenue overall. 
+
+```{r}
+
+ customers_byquarter <- aggregate( customers ~ quarter, 
+                               data = data,
+                               FUN = sum
+                               ) 
+
+knitr::kable( customers_byquarter,
+             format.args = list(big.mark = ","))
+
+
+
+
+```
+
+Quarter 3 typically has the most customers. 
+
+### Question 1C
+```{r}
+
+data$revenue_per_customer <- data$revenue / data$customers
+per_customer <- aggregate( revenue_per_customer ~ channel,
+                           data = data,
+                           FUN = mean
+                           )
+
+knitr::kable( per_customer, format.args = list(big.mark = ","))
+
+
+```
+
+The retail channel has the highest average revenue per customer. 
+
+
+### Question 2A
+```{r}
+
+channel_totals <- aggregate(revenue ~ channel, data = data, sum)
+# Then create the chart
+ggplot(channel_totals, aes(x = channel, y = revenue)) +
+  geom_bar(stat = "identity") +
+  labs(title = "Total Revenue by Channel", 
+       x = "Sales Channel", y = "Revenue ($)")
+
+```
+
+The retail channel should receive more investment based on this visualization.
+
+### Question 2B
+
+```{r}
+
+ggplot(data, aes(x = customers, y = revenue, color = channel)) +
+  geom_point(size = 3) +
+  labs(title = "Customer Count vs Revenue by Channel",
+       x = "Number of Customers", y = "Revenue ($)")
+
+```
+
+According to the graph the online channel is the most efficient at converting customers to revenue. The online channel has the most customers and the highest revenue. 
+
+
+### Question 3A
+
+```{r}
+
+TR <- aggregate(revenue ~ channel, data = data, FUN = sum)
+AC <- aggregate(customers ~ channel, data = data, FUN = sum)
+ACR <- aggregate(conversion_rate ~ channel, data = data, FUN = sum)
+
+# we group the data
+
+df <- data.frame(TR,
+                 AC[,2],
+                 ACR[,2]
+                 )
+knitr::kable( df )
+
+
+```
+
+### Question 3B
+
+To improve overall business performance, shift resources from Retail to Online channels. Online generated the highest revenue ($5.57M) and had a lower acquisition cost ratio (ACR: 54.6) compared to Retail (ACR: 75.4). Reallocating 10% of Retail budget to Online could reduce cost per acquisition and potentially increase revenue by over $500K, enhancing efficiency and profitability. Immediate reallocation is recommended to capitalize on Online’s superior performance, sustained customer engagement trends, and scalable growth potential across markets.
+
+
+
+
+
+
+
+
+
